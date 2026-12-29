@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多问一句 One more question</title>
+<meta name="description" content="多问一句 One more question: a bilingual Chinese and English conversation card game with 100 cards in five decks, for two people or a table of four.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Newsreader:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Plan: crayon lines on black paper. One portrait card in the middle, deck chips above, two buttons below. Colour means deck. */
+:root{color-scheme:dark;--paper:#0f0f11;--card:#18181c;--ink:#f4f0e7;--muted:#a09c93;--line:#2e2e35;
+--c1:#f2b83b;--c2:#ea5540;--c3:#7fd15c;--c4:#5a96f8;--c5:#ba7df2;
+--zh:"Noto Serif SC","Songti SC","SimSun",serif;--en:"Newsreader",Georgia,"Times New Roman",serif;--ui:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);display:flex;flex-direction:column;gap:14px;padding:16px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="crayon" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wob"/>
+      <feDisplacementMap in="SourceGraphic" in2="wob" scale="5" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="8" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.3" result="mask"/>
+      <feComposite in="d" in2="mask" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;max-width:560px;width:100%;margin:0 auto}
+.top h1{font-family:var(--zh);font-weight:700;font-size:26px;line-height:1.1;margin:0;letter-spacing:.04em}
+.top p{font-family:var(--en);font-style:italic;font-size:15px;color:var(--muted);margin:4px 0 0}
+.top{flex-wrap:wrap}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+</style>
+<header class="top">
+  <div>
+    <h1>多问一句</h1>
+    <p>One more question</p>
+  </div>
+  <nav>
+    <button class="ghost" id="btnRules" type="button">规则 Rules</button>
+    <button class="ghost" id="btnAll" type="button">全部 All</button>
+    <button class="ghost" id="btnImm" type="button">沉浸 Immersive</button>
+  </nav>
+</header>
+
+<style>
+.decks{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;width:100%;margin:0 auto}
+.chip{display:flex;align-items:center;gap:7px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px 6px 9px;font-size:13px;color:var(--muted)}
+.chip i{width:10px;height:10px;border-radius:50%;border:2px solid var(--d);flex:none}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--d)}
+.chip[aria-pressed="true"] i{background:var(--d)}
+.chip small{font-family:var(--en);font-style:italic;font-size:12px;opacity:.75}
+</style>
+<div class="decks" id="decks" role="group" aria-label="选择牌组 Choose decks">
+  <button class="chip" type="button" aria-pressed="true" style="--d:var(--c1)"><i></i>暖场 <small>Warm-up · 20</small></button>
+  <button class="chip" type="button" aria-pressed="true" style="--d:var(--c2)"><i></i>故事 <small>Stories · 25</small></button>
+  <button class="chip" type="button" aria-pressed="false" style="--d:var(--c3)"><i></i>看见 <small>Seeing · 20</small></button>
+  <button class="chip" type="button" aria-pressed="false" style="--d:var(--c4)"><i></i>以后 <small>Someday · 20</small></button>
+  <button class="chip" type="button" aria-pressed="false" style="--d:var(--c5)"><i></i>小动作 <small>Small acts · 15</small></button>
+</div>
+
+<style>
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.card{--d:var(--c1);position:relative;width:min(400px,100%);min-height:min(520px,100%);background:var(--card);border-radius:26px;padding:30px 28px 26px;display:flex;flex-direction:column;gap:18px}
+.card .edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.card .edge rect{fill:none;stroke:var(--d);stroke-width:3.5;filter:url(#crayon)}
+.card .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card .deck{font-size:13px;color:var(--d);letter-spacing:.06em}
+.card .deck b{font-family:var(--zh);font-weight:700;font-size:15px}
+.card .deck span{font-family:var(--en);font-style:italic}
+.card .no{font-family:var(--en);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:6px}
+.card .doodle{width:54px;height:54px;flex:none}
+.card .doodle path{fill:none;stroke:var(--d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#crayon)}
+.card .q{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.card .zh{font-family:var(--zh);font-weight:700;font-size:clamp(22px,6.2vw,27px);line-height:1.5;margin:0;text-wrap:balance}
+.card .en{font-family:var(--en);font-style:italic;font-size:clamp(17px,4.6vw,20px);line-height:1.4;color:var(--muted);margin:0;text-wrap:balance}
+.card .who{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.card .who b{color:var(--ink);font-weight:500}
+.card.in{animation:deal .32s ease-out}
+@keyframes deal{from{transform:translateY(10px) rotate(-1.2deg);opacity:.4}to{transform:none;opacity:1}}
+</style>
+<main class="stage">
+  <article class="card" id="card" aria-live="polite">
+    <svg class="edge" aria-hidden="true"><rect x="1.2%" y="1%" width="97.6%" height="98%" rx="24"/></svg>
+    <div class="meta">
+      <div>
+        <div class="deck"><b id="dZh">暖场</b> <span id="dEn">Warm-up</span></div>
+        <div class="no" id="no">No. 20</div>
+      </div>
+      <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><path id="doodle" d="M19 30a11 11 0 1 0 22 0a11 11 0 1 0-22 0M30 5v7M30 48v7M5 30h7M48 30h7M12 12l5 5M43 43l5 5M48 12l-5 5M17 43l-5 5"/></svg>
+    </div>
+    <div class="q">
+      <p class="zh" id="qZh">新的一年，你最期待的一件小事是什么？</p>
+      <p class="en" id="qEn" lang="en">What small thing are you most looking forward to this year?</p>
+    </div>
+    <div class="who"><b id="wZh">全桌每人都答</b> · <span id="wEn" lang="en">Everyone answers</span></div>
+  </article>
+</main>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:400px;width:100%;margin:0 auto}
+.bar .count{font-family:var(--en);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center;flex:1}
+.btn{border-radius:999px;padding:13px 20px;font-size:15px;border:1px solid var(--line);background:none}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600;padding:13px 26px}
+.btn:disabled{opacity:.35;cursor:default}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+<footer class="bar">
+  <button class="btn" id="btnBack" type="button" disabled>上一张 Back</button>
+  <div class="count" id="count">1 / 45</div>
+  <button class="btn primary" id="btnNext" type="button">抽一张 Draw</button>
+</footer>
+<style>
+.immctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 14px}
+.immctl .hint{font-size:12px;color:var(--muted);text-align:center;flex:1;line-height:1.4}
+.immctl .hint em{font-family:var(--en);display:block;font-size:13px}
+body.imm{padding:0;gap:10px}
+body.imm .top,body.imm .decks,body.imm .bar{display:none}
+body.imm .stage{padding:14px 14px 0;align-items:stretch}
+body.imm .card{width:min(960px,100%);min-height:0;padding:clamp(28px,6vw,64px);cursor:pointer;overflow:auto}
+body.imm .card .doodle{width:clamp(54px,9vw,84px);height:clamp(54px,9vw,84px)}
+body.imm .card .deck b{font-size:17px}
+body.imm .card .zh{font-size:clamp(26px,5vw,46px)}
+body.imm .card .en{font-size:clamp(19px,3.2vw,30px)}
+</style>
+<div class="immctl" id="immctl" hidden>
+  <button class="ghost" id="immBack" type="button">上一张 Back</button>
+  <div class="hint">轻点卡片，抽下一张<em lang="en">Tap the card for the next one</em></div>
+  <button class="ghost" id="immExit" type="button">退出 Exit</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px;max-width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{font-family:var(--zh);font-size:20px;margin:0 0 4px}
+dialog h2 span{font-family:var(--en);font-style:italic;font-weight:400;color:var(--muted);font-size:16px;margin-left:6px}
+dialog ol{margin:14px 0 18px;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+dialog li{font-size:15px;line-height:1.55}
+dialog li em{display:block;font-family:var(--en);font-size:15px;color:var(--muted)}
+</style>
+<dialog id="rules">
+  <h2>怎么玩<span>How to play</span></h2>
+  <ol>
+    <li>轮流抽牌。牌的最下面写着这张牌由谁回答。<em lang="en">Take turns drawing. The bottom of each card says who answers.</em></li>
+    <li>「搭档」是今晚和你一起来的那个人。<em lang="en">Your partner is the person you came with tonight.</em></li>
+    <li>谁都可以说「过」，不用解释，直接抽下一张。<em lang="en">Anyone can pass, no reason needed. Just draw the next card.</em></li>
+    <li>听的人可以多问一句，但不评价，不给建议。<em lang="en">Listeners may ask one more question. No judging, no advice.</em></li>
+    <li>从暖场和故事开始。聊开了，再点开上面其他颜色的牌组。<em lang="en">Start with Warm-up and Stories. Turn on the other decks when the table has warmed up.</em></li>
+    <li>桌上说的话留在桌上。<em lang="en">What is said at the table stays at the table.</em></li>
+  </ol>
+  <button class="btn primary" id="btnCloseRules" type="button">开始 Start</button>
+</dialog>
+
+<style>
+.all{max-width:560px;width:100%;margin:0 auto;padding-bottom:24px}
+.all h2{font-family:var(--zh);font-size:18px;margin:26px 0 10px;color:var(--d)}
+.all h2 span{font-family:var(--en);font-style:italic;font-weight:400;font-size:15px;margin-left:6px}
+.all ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.all li{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.all li i{font-family:var(--en);font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px;padding-top:3px}
+.all li b{font-family:var(--zh);font-weight:500;font-size:16px;line-height:1.5}
+.all li em{grid-column:2;font-family:var(--en);font-size:15px;color:var(--muted);line-height:1.4}
+</style>
+<section class="all" id="all" hidden aria-label="全部 100 张牌 All 100 cards"></section>
+
+<script>
+const D=[
+{zh:"暖场",en:"Warm-up",wz:"全桌每人都答",we:"Everyone answers",c:"var(--c1)",
+ p:"M19 30a11 11 0 1 0 22 0a11 11 0 1 0-22 0M30 5v7M30 48v7M5 30h7M48 30h7M12 12l5 5M43 43l5 5M48 12l-5 5M17 43l-5 5",
+ q:[
+["今天最好的一小时是哪一小时？","What was the best hour of your day today?"],
+["最近一次笑到停不下来，是因为什么？","What last made you laugh until you couldn't stop?"],
+["你手机里最新的一张照片是什么？讲讲它。","What's the latest photo on your phone? Tell us about it."],
+["哪种食物能让你的心情马上变好？","Which food fixes your mood right away?"],
+["你小时候最怕什么？","What scared you most as a kid?"],
+["如果明天突然放假一天，你会怎么过？","If tomorrow were suddenly a day off, how would you spend it?"],
+["你最近反复在听的一首歌是什么？","What song have you had on repeat lately?"],
+["你有什么没用但很得意的小本事？","What's a useless skill you're secretly proud of?"],
+["哪种味道会让你想起家？","What smell takes you back home?"],
+["你理想的周日早晨是什么样的？","What does your ideal Sunday morning look like?"],
+["最近买的东西里，哪一样最值？","What's the best thing you bought recently?"],
+["你是早起的人还是夜猫子？这给你惹过什么麻烦？","Early bird or night owl? Has it ever got you into trouble?"],
+["哪部电影或剧你可以看很多遍？","Which film or show can you watch again and again?"],
+["你做得最拿手的一道菜是什么？","What's the dish you cook best?"],
+["下雨天你最想做什么？","What do you most want to do on a rainy day?"],
+["去过的地方里，你最想再去一次的是哪里？","Of the places you've been, where would you most like to go back?"],
+["你小时候想成为什么样的人？","What did you want to be when you were little?"],
+["最近谁让你觉得被照顾了？他做了什么？","Who made you feel looked after lately? What did they do?"],
+["刚过去的这一年，你会打几分？为什么？","What score would you give the year that just ended, and why?"],
+["新的一年，你最期待的一件小事是什么？","What small thing are you most looking forward to this year?"]
+]},
+{zh:"故事",en:"Stories",wz:"抽牌的人回答，其他人可以多问一句",we:"The drawer answers. Others may ask one more question.",c:"var(--c2)",
+ p:"M6 18c8-8 16 8 24 0s16 8 24 0M6 32c8-8 16 8 24 0s16 8 24 0M6 46c8-8 16 8 24 0s16 8 24 0",
+ q:[
+["讲一个你小时候住过的家。","Describe a home you lived in as a child."],
+["你做过最大胆的一个决定是什么？","What's the boldest decision you've ever made?"],
+["哪个人改变了你看世界的方式？","Who changed the way you see the world?"],
+["讲一次你迷路的经历。","Tell us about a time you got lost."],
+["你走过最长的一段路是哪一段？是怎么走完的？","What's the longest journey you've made, and how did you finish it?"],
+["你是怎么认识你最好的朋友的？","How did you meet your best friend?"],
+["哪件事你当时觉得是坏事，后来发现是好事？","What seemed bad at the time and turned out well?"],
+["你第一次自己挣到钱，是做什么？","What was the first money you ever earned?"],
+["讲一个你至今还留着的旧东西。","Tell us about an old thing you still keep."],
+["你离开家乡的那一天是什么样的？","What was the day you left your hometown like?"],
+["你学得最辛苦的一样东西是什么？","What was the hardest thing you ever learned?"],
+["你收到过最好的一份礼物是什么？","What's the best gift you've ever received?"],
+["讲一次陌生人对你的善意。","Tell us about a stranger's kindness to you."],
+["你人生里哪一年变化最大？","Which year of your life changed you most?"],
+["你小时候家里过年是什么样的？","What was New Year like in your family when you were small?"],
+["哪一次你为自己感到骄傲？","When were you proud of yourself?"],
+["你养过或者想养的第一只动物是什么？","What was the first animal you had, or wanted?"],
+["有什么事你一直想做，却总在等一个时机？","What have you always wanted to do but keep waiting for the right moment?"],
+["你听过最有用的一句话是什么？是谁说的？","What's the most useful thing anyone ever told you, and who said it?"],
+["讲一次你改变主意的经历。","Tell us about a time you changed your mind."],
+["十八岁的时候，你以为现在的自己会是什么样？","At eighteen, what did you think your life would look like now?"],
+["哪个地方让你觉得最像自己？","Where do you feel most like yourself?"],
+["你做过最傻、但不后悔的事是什么？","What's the silliest thing you've done and don't regret?"],
+["哪段友情教会你最多？","Which friendship taught you the most?"],
+["讲一个你很少跟人提起的小爱好。","Tell us about a small hobby you rarely mention."]
+]},
+{zh:"看见",en:"Seeing each other",wz:"你和搭档互相回答",we:"You and your partner both answer",c:"var(--c3)",
+ p:"M8 30a14 14 0 1 0 28 0a14 14 0 1 0-28 0M24 30a14 14 0 1 0 28 0a14 14 0 1 0-28 0",
+ q:[
+["第一次见到搭档时，你注意到的第一件事是什么？","What's the first thing you noticed when you met your partner?"],
+["搭档做过的哪件小事，你一直记得？","What small thing your partner did has stayed with you?"],
+["说一个你欣赏搭档、但没当面说过的地方。","Name something you admire in your partner and haven't said out loud."],
+["你累的时候，最希望对方做什么？","When you're tired, what do you most want the other person to do?"],
+["你想念一个人的时候，会怎么表现？","How does it show when you miss someone?"],
+["你觉得搭档在什么时候最放松？","When do you think your partner is most relaxed?"],
+["什么样的话会让你觉得被在乎？","What kind of words make you feel cared about?"],
+["什么样的行动会让你觉得被在乎？","What kind of actions make you feel cared about?"],
+["你不开心的时候，希望对方来问你，还是先让你自己待一会儿？","When you're down, do you want to be asked, or left alone for a while first?"],
+["猜一猜：搭档现在最想吃什么？","Guess: what does your partner most want to eat right now?"],
+["你们一起做过的事里，你最想再来一次的是哪件？","Of the things you've done together, which would you most like to repeat?"],
+["搭档身上有什么是你想学的？","What would you like to learn from your partner?"],
+["你觉得自己最难被人读懂的地方是什么？","What about you is hardest for others to read?"],
+["对方怎么做，会让你觉得自己被需要？","What makes you feel needed?"],
+["说一件最近想告诉搭档、但还没找到机会说的小事。","Share one small thing you've wanted to tell your partner and haven't had the chance."],
+["你表达喜欢的方式里，哪一种最容易被人忽略？","Which of your ways of showing affection is easiest to miss?"],
+["搭档的哪个习惯让你觉得可爱？","Which of your partner's habits do you find endearing?"],
+["你生气的时候是什么样的？对方怎么做会有帮助？","What are you like when you're upset, and what helps?"],
+["你们俩最不一样的地方是什么？它带来过什么好处？","What's the biggest difference between you two, and what good has it brought?"],
+["现在你想对搭档说的一句话是什么？","What's one thing you want to say to your partner right now?"]
+]},
+{zh:"以后",en:"Someday",wz:"抽牌的人回答，再点一个人回答",we:"The drawer answers, then picks one more person",c:"var(--c4)",
+ p:"M10 50L46 14M46 14H26M46 14v20M12 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
+ q:[
+["如果可以在任何地方住一年，你选哪里？","If you could live anywhere for a year, where would it be?"],
+["你想学会、但还没开始学的一样东西是什么？","What do you want to learn that you haven't started?"],
+["十年后的一个普通周二，你希望是怎么过的？","Ten years from now, how would you like an ordinary Tuesday to go?"],
+["有哪个地方，你想和重要的人一起去？","Where do you want to go with someone who matters to you?"],
+["你理想的家里，一定要有什么？","What must your ideal home have?"],
+["你希望自己老了以后是个什么样的人？","What kind of old person do you hope to be?"],
+["有什么事你想在今年年底前做到？","What do you want to have done by the end of this year?"],
+["如果钱和时间都不是问题，你会开始做什么？","If money and time were no issue, what would you start?"],
+["你想保留一辈子的一个习惯是什么？","Which habit do you want to keep for life?"],
+["你想改掉的一个习惯是什么？","Which habit would you like to drop?"],
+["你觉得好的陪伴是什么样的？","What does good company look like to you?"],
+["你希望别人以后怎么形容你？","How do you hope people will describe you one day?"],
+["哪一件现在让你担心的事，你希望一年后不再担心？","What worry of today do you hope is gone in a year?"],
+["你最想和谁一起完成一件什么事？","What would you most like to do, and with whom?"],
+["你心里一直有、但很少说出口的一个愿望是什么？","What wish do you carry and rarely say out loud?"],
+["对你来说，安定和冒险各占多少？","For you, how much is stability and how much is adventure?"],
+["你想给未来的自己留一句什么话？","What would you tell your future self?"],
+["什么会让你觉得一年没有白过？","What makes a year feel well spent?"],
+["你希望生活里多一点什么，少一点什么？","What do you want more of in your life, and less of?"],
+["明年这个时候，你希望这张桌子上的人都在做什么？","This time next year, what do you hope the people at this table are doing?"]
+]},
+{zh:"小动作",en:"Small acts",wz:"不用回答，照着做",we:"No answer needed. Just do it.",c:"var(--c5)",
+ p:"M7 44l12-28 11 21 11-21 12 28",
+ q:[
+["看着搭档的眼睛十秒钟，不说话。","Look into your partner's eyes for ten seconds without speaking."],
+["用三个词形容坐在你左边的人。","Describe the person on your left in three words."],
+["给搭档倒一杯喝的。","Pour your partner a drink."],
+["模仿搭档的一句口头禅或一个小动作。","Imitate one of your partner's catchphrases or gestures."],
+["给桌上每个人一句真心的夸奖。","Give everyone at the table one sincere compliment."],
+["翻出手机里一张让你开心的照片，给大家看。","Find a photo on your phone that makes you happy and show it."],
+["用一句话，向另外两个人介绍你的搭档。","Introduce your partner to the other two in one sentence."],
+["用三十秒画出你今天的心情。","Draw your mood today in thirty seconds."],
+["和搭档碰个杯，各说一个新年愿望。","Clink glasses with your partner and each make one New Year wish."],
+["给搭档起一个只在今晚用的外号。","Give your partner a nickname for tonight only."],
+["教大家一个你家乡话里的词。","Teach everyone a word from your hometown dialect."],
+["给坐在你对面的人夹一口菜。","Serve the person across from you a bite of food."],
+["对桌上每个人说一件你想谢谢他的事。","Thank each person at the table for one thing."],
+["和搭档一起，三十秒内不说话，摆出一个合照姿势。","With your partner, strike a photo pose in thirty seconds without talking."],
+["选一张今晚你最喜欢的牌，再问全桌一遍。","Pick your favourite card of tonight and ask the whole table again."]
+]}
+];
+const CARDS=[];D.forEach((d,i)=>d.q.forEach(q=>CARDS.push({d:i,zh:q[0],en:q[1]})));
+const $=id=>document.getElementById(id);
+let state={on:[true,true,false,false,false],hist:[19],pos:0,seen:[19]};
+
+function pool(){return CARDS.map((c,i)=>i).filter(i=>state.on[CARDS[i].d])}
+function paint(i){
+  const c=CARDS[i],d=D[c.d],card=$("card");
+  card.style.setProperty("--d",d.c);
+  $("dZh").textContent=d.zh;$("dEn").textContent=d.en;
+  $("no").textContent="No. "+(i+1);
+  $("doodle").setAttribute("d",d.p);
+  $("qZh").textContent=c.zh;$("qEn").textContent=c.en;
+  $("wZh").textContent=d.wz;$("wEn").textContent=d.we;
+}
+function render(animate){
+  const card=$("card");paint(state.hist[state.pos]);
+  const p=pool(),seen=p.filter(x=>state.seen.includes(x)).length;
+  $("count").textContent=seen+" / "+p.length;
+  $("btnBack").disabled=state.pos<=0;
+  $("btnNext").textContent=state.pos<state.hist.length-1?"下一张 Next":"抽一张 Draw";
+  [...$("decks").children].forEach((b,k)=>b.setAttribute("aria-pressed",String(state.on[k])));
+  if(animate){card.classList.remove("in");void card.offsetWidth;card.classList.add("in")}
+}
+let toastTimer;
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),2200)}
+let busy=false;
+function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function pickCard(left){
+  const h=state.hist,a=CARDS[h[state.pos]].d,b=h.length>1?CARDS[h[state.pos-1]]?.d:-1;
+  let decks=[...new Set(left.map(i=>CARDS[i].d))];
+  if(decks.length>1&&a===b)decks=decks.filter(d=>d!==a);
+  const d=decks[rnd(decks.length)],c=left.filter(i=>CARDS[i].d===d);
+  return c[rnd(c.length)]
+}
+function shuffleIn(p){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||p.length<3)return render(true);
+  const card=$("card");busy=true;card.setAttribute("aria-busy","true");card.classList.remove("in");
+  let k=0;const t=setInterval(()=>{
+    if(++k>6){clearInterval(t);busy=false;card.removeAttribute("aria-busy");return render(true)}
+    paint(p[rnd(p.length)])
+  },65);
+}
+function next(){
+  if(busy)return;
+  if(state.pos<state.hist.length-1){state.pos++;return render(true)}
+  const p=pool();let left=p.filter(i=>!state.seen.includes(i));
+  if(!left.length){state.seen=state.seen.filter(i=>!p.includes(i));left=p.filter(i=>i!==state.hist[state.pos]);toast("这几组抽完了，重新洗牌 Reshuffled")}
+  const pick=pickCard(left);
+  state.hist.push(pick);state.seen.push(pick);state.pos=state.hist.length-1;shuffleIn(p)
+}
+function back(){if(busy)return;if(state.pos>0){state.pos--;render(true)}}
+function toggleDeck(k){
+  if(state.on[k]&&state.on.filter(Boolean).length===1)return toast("至少留一组 Keep at least one deck");
+  state.on[k]=!state.on[k];render(false)
+}
+function buildAll(){
+  const el=$("all");if(el.childElementCount)return;
+  let n=0;
+  D.forEach(d=>{
+    const h=document.createElement("h2");h.style.setProperty("--d",d.c);
+    h.textContent=d.zh;const s=document.createElement("span");s.textContent=d.en+" · "+d.q.length;h.appendChild(s);el.appendChild(h);
+    const ol=document.createElement("ol");
+    d.q.forEach(q=>{n++;const li=document.createElement("li");
+      const i=document.createElement("i");i.textContent=n;
+      const b=document.createElement("b");b.textContent=q[0];
+      const em=document.createElement("em");em.textContent=q[1];em.lang="en";
+      li.append(i,b,em);ol.appendChild(li)});
+    el.appendChild(ol)});
+}
+let wake=null;
+function enterImm(){
+  location.hash="immersive";
+  try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  try{navigator.wakeLock.request("screen").then(w=>{wake=w}).catch(()=>{})}catch(e){}
+}
+function leaveImm(){
+  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  try{if(wake){wake.release();wake=null}}catch(e){}
+}
+function route(){
+  const all=location.hash==="#all",imm=location.hash==="#immersive";
+  document.body.classList.toggle("imm",imm);$("immctl").hidden=!imm;
+  if(!imm)leaveImm();
+  if(all)buildAll();
+  $("all").hidden=!all;
+  document.querySelector(".stage").hidden=all;document.querySelector(".bar").hidden=all;$("decks").hidden=all;
+  $("btnAll").textContent=all?"抽牌 Play":"全部 All";
+  document.body.style.overflow=all?"auto":"";
+}
+function start(saved){
+  if(saved&&Array.isArray(saved.hist)&&saved.hist.length&&Array.isArray(saved.on)&&saved.on.length===5)
+    state={on:saved.on.map(Boolean),hist:saved.hist.filter(i=>CARDS[i]),pos:Math.min(saved.pos|0,saved.hist.length-1),seen:(saved.seen||[]).filter(i=>CARDS[i])};
+  else{const p=pool(),f=p[rnd(p.length)];state={on:state.on,hist:[f],pos:0,seen:[f]}}
+  if(!state.hist.length){state.hist=[19];state.pos=0;state.seen=[19]}
+  $("btnNext").addEventListener("click",next);
+  $("btnBack").addEventListener("click",back);
+  [...$("decks").children].forEach((b,k)=>b.addEventListener("click",()=>toggleDeck(k)));
+  $("btnRules").addEventListener("click",()=>{const d=$("rules");d.showModal?d.showModal():d.setAttribute("open","")});
+  $("btnCloseRules").addEventListener("click",()=>{const d=$("rules");d.close?d.close():d.removeAttribute("open")});
+  $("btnAll").addEventListener("click",()=>{location.hash=location.hash==="#all"?"":"all"});
+  $("btnImm").addEventListener("click",enterImm);
+  $("immExit").addEventListener("click",()=>{location.hash=""});
+  $("immBack").addEventListener("click",back);
+  $("card").addEventListener("click",()=>{if(document.body.classList.contains("imm"))next()});
+  addEventListener("hashchange",route);
+  addEventListener("keydown",e=>{
+    if($("rules").open||location.hash==="#all")return;
+    if(e.key==="Escape"&&document.body.classList.contains("imm")){location.hash="";return}
+    if(e.key==="ArrowRight"||(e.key===" "&&e.target===document.body)){e.preventDefault();next()}
+    if(e.key==="ArrowLeft")back()
+  });
+  window.claude?.hot?.snapshot(()=>state);
+  render(false);route();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d)):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

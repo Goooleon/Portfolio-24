@@ -29,7 +29,7 @@ export default function Project() {
             <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="video demo section">
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
-                        <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
+                        <p className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</p>
                         <iframe
                             loading="lazy"
                             src="https://player.vimeo.com/video/319206482?badge=0&autopause=0&player_id=0&app_id=58479"

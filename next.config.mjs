@@ -3,6 +3,8 @@ const nextConfig = {
   images: {
     // Keep resized images on the CDN for 31 days instead of the default 60 seconds.
     minimumCacheTTL: 2678400,
+    // Next.js lowers any quality not listed here, so 100 must stay to keep images at full quality.
+    qualities: [75, 100],
   },
   // Let browsers reuse videos, animations and icons for a day before checking for a new version.
   async headers() {

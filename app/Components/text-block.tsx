@@ -1,12 +1,10 @@
-'use client'
-
 import React from 'react';
-import { useInView } from 'react-intersection-observer';
+import AnimatedWrapper from './animated-wrapper';
 
 type TextBlockProps = {
   sectionSubtitle?: string;
   sectionTitle?: string;
-  sectionDes?: string | JSX.Element;
+  sectionDes?: React.ReactNode;
   moduleClassName?: string;
 };
 
@@ -16,17 +14,10 @@ const TextBlock: React.FC<TextBlockProps> = ({
   sectionDes,
   moduleClassName = "mb-12",
 }) => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
   return (
-    <section
-      ref={ref}
-      className={`flex flex-col lg:w-9/12 w-full ${moduleClassName}
-        transition-all duration-700 ease-out
-        ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+    <AnimatedWrapper
+      as="section"
+      className={`flex flex-col lg:w-9/12 w-full ${moduleClassName}`}
     >
       {sectionSubtitle && (
         <h3 className="uppercase opacity-60 tracking-wider font-medium">
@@ -41,7 +32,7 @@ const TextBlock: React.FC<TextBlockProps> = ({
       {sectionDes && (
         <p className="text-lg mt-6 whitespace-pre-line">{sectionDes}</p>
       )}
-    </section>
+    </AnimatedWrapper>
   );
 };
 

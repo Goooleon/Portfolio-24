@@ -11,10 +11,10 @@ export default function NotFound() {
                     className="dark:invert hover:-translate-y-1 hover:skew-y-3 duration-300 ease-in-out"
                     width={60}
                     height={24}
-                    priority
+                    preload
                 />
             </Link>
-            <h1 className="text-2xl">{`Oops, you are in the wrong place :(`}</h1>
+            <h1 className="text-2xl">Oops, you are in the wrong place :(</h1>
         </div>
     );
 }

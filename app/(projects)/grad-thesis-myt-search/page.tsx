@@ -29,7 +29,7 @@ export default function Project() {
             <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-50 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-100 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="video demo section">
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
-                        <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
+                        <p className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</p>
                         <iframe
                             loading="lazy"
                             src="https://player.vimeo.com/video/462139328?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
@@ -211,7 +211,7 @@ export default function Project() {
             </div>
 
             <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
-                <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-gradient-to-b from-sky-200 dark:from-sky-950 to-transparent">
+                <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-linear-to-b/srgb from-sky-200 dark:from-sky-950 to-transparent">
                 </div>
                 <div aria-label="design showcase section">
                     <VisualTextBlock
@@ -253,7 +253,7 @@ export default function Project() {
             </div>
 
             <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
-                <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-gradient-to-b from-emerald-200 dark:from-emerald-950 to-transparent">
+                <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-linear-to-b/srgb from-emerald-200 dark:from-emerald-950 to-transparent">
                 </div>
 
                 <div aria-label="generalized design guideline section">

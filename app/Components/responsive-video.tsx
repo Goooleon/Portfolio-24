@@ -13,7 +13,7 @@ type ResponsiveVideoProps = {
 const ResponsiveVideo: React.FC<ResponsiveVideoProps> = ({
   mediaType,
   src,
-  moduleClassName,
+  moduleClassName = '',
   aspectRatio = '16 / 9',
 }) => {
   const mediaRef = useRef<HTMLVideoElement | null>(null);
@@ -33,7 +33,8 @@ const ResponsiveVideo: React.FC<ResponsiveVideoProps> = ({
   useEffect(() => {
     // Play video if it's in view and the media type is video
     if (inView && mediaType === 'video' && mediaRef.current) {
-      mediaRef.current.play();
+      // Browsers may refuse autoplay (e.g. low power mode); the first frame stays visible
+      mediaRef.current.play().catch(() => {});
     }
   }, [inView, mediaType]);
 

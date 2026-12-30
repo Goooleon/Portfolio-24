@@ -15,7 +15,7 @@ export default function Home() {
           {`Hey, I am Gü`}
         </h1>
         <p className="mb-6 text-2xl font-regular md:w-9/12">
-           <span className="font-semibold text-neutral-950 dark:text-white">Senior Product Designer</span> at <a href="https://www.workstream.us/" className="underline hover:no-underline">Workstream</a> (ex-<span aria-label="Microsoft">Microsoft</span>)
+           <span className="font-semibold text-neutral-950 dark:text-white">Senior Product Designer</span> at <a href="https://www.workstream.us/" className="underline hover:no-underline">Workstream AI</a> (ex-<span aria-label="Microsoft">Microsoft</span>)
         </p>
         <p className="mb-6 text-2xl font-regular md:w-9/12">
           I design product experiences where <span className="font-semibold text-neutral-950 dark:text-white">people</span>, <span className="font-semibold text-neutral-950 dark:text-white">systems</span>, and <span className="font-semibold text-neutral-950 dark:text-white">AI</span> come together

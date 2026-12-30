@@ -12,6 +12,7 @@ type ProjectTileProps = {
     link?: string;
     tag?: string;
     isLinkActive?: boolean;
+    isAnimated?: boolean; // Serve the file as is, to keep its animation
     overlayText?: string; // Optional text for the overlay
 };
 
@@ -22,6 +23,7 @@ const ProjectTile: React.FC<ProjectTileProps> = ({
     link = '#',
     tag = "🔒 Design",
     isLinkActive = true,
+    isAnimated = false,
     overlayText = "View More", // Default overlay text
 }) => {
     const { ref, inView } = useInView({
@@ -57,7 +59,7 @@ const ProjectTile: React.FC<ProjectTileProps> = ({
                         quality={100}
                         sizes={imageSizes}
                         loading={isPrimaryImage ? 'eager' : 'lazy'}
-                        unoptimized={imgSrc.endsWith('.gif')}
+                        unoptimized={isAnimated}
                         className="transition duration-300 ease-out object-cover"
                         style={{ objectFit: 'cover' }}
                     />
@@ -72,7 +74,7 @@ const ProjectTile: React.FC<ProjectTileProps> = ({
                         quality={100}
                         sizes={imageSizes}
                         loading={isPrimaryImage ? 'eager' : 'lazy'}
-                        unoptimized={imgSrc.endsWith('.gif')}
+                        unoptimized={isAnimated}
                         className="transition duration-300 ease-out object-cover"
                         style={{ objectFit: 'cover' }}
                     />

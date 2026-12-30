@@ -31,6 +31,7 @@ export default function Project() {
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
                         <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
                         <iframe
+                            loading="lazy"
                             src="https://player.vimeo.com/video/319206482?badge=0&autopause=0&player_id=0&app_id=58479"
                             allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
                             title="PPT Online Modern Animation Concept"

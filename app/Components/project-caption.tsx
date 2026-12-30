@@ -41,7 +41,8 @@ const ProjectCaption: React.FC<ProjectCaptionProps> = ({
                         fill
                         placeholder="blur"
                         blurDataURL={placeholderColor}
-                        priority
+                        preload
+                        fetchPriority="high"
                         className="object-cover"
                         style={{ objectFit: 'cover' }}
                     />

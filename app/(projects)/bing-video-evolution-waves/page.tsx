@@ -67,7 +67,7 @@ export default function Project() {
                         }
                     />
                     <AnimatedWrapper>
-                        <p className="text-2xl md:text-4xl leading-[2.2rem] md:leading-[3rem] px-8 py-4 border-l-4">
+                        <p className="text-2xl md:text-4xl leading-[2.2rem] md:leading-[3rem] px-8 py-4 border-l-4 border-gray-200">
                             Design experiences that support users{' '}
                             <span className="font-bold text-blue-600 dark:text-blue-400">Discover</span>{' '}
                             relevant videos that they can instantly{' '}
@@ -80,7 +80,7 @@ export default function Project() {
             </div>
 
             <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
-                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-blue-200 dark:from-blue-950 to-transparent">
+                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-linear-to-b/srgb from-blue-200 dark:from-blue-950 to-transparent">
                 </div>
 
                 <div aria-label="wave 1 section">
@@ -183,7 +183,7 @@ export default function Project() {
 
 
             <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
-                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-violet-200 dark:from-violet-950 to-transparent">
+                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-linear-to-b/srgb from-violet-200 dark:from-violet-950 to-transparent">
                 </div>
 
                 <div aria-label="wave 2 section">
@@ -253,7 +253,7 @@ export default function Project() {
 
 
             <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
-                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-lime-200 dark:from-lime-950 to-transparent">
+                <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-linear-to-b/srgb from-lime-200 dark:from-lime-950 to-transparent">
                 </div>
 
                 <div aria-label="wave 3 section">

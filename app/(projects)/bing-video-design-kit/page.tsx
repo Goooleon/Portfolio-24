@@ -1,10 +1,8 @@
 import { Metadata } from "next";
 import ProjectCaption from "@/app/Components/project-caption";
 import TextBlock from "@/app/Components/text-block";
-import RichCard from "@/app/Components/rich-card";
 import ResponsiveImage from "@/app/Components/responsive-image";
 import FeatureList from "@/app/Components/feature-list";
-import ExternalLink from "@/app/Components/external-link";
 
 export const metadata: Metadata = {
     title: "Bing Video Design Kit",

@@ -1,14 +1,11 @@
-'use client'
-
 import React from 'react';
-import Image from 'next/image';
-import { useInView } from 'react-intersection-observer';
+import AnimatedWrapper from './animated-wrapper';
 
 type TextBlockProps = {
     textColor?: string; // new prop — Tailwind class or custom hex
     sectionSubtitle?: string;
     sectionTitle?: string;
-    sectionDes?: string | JSX.Element;
+    sectionDes?: React.ReactNode;
     moduleClassName?: string;
 };
 
@@ -20,25 +17,18 @@ const VisualTextBlock: React.FC<TextBlockProps> = ({
     moduleClassName = "mb-12",
 
 }) => {
-    // Set up the hook to monitor when the component comes into view
-    const { ref, inView } = useInView({
-        triggerOnce: true, // The animation will only play once
-        threshold: 0.1, // Trigger when 10% of the component is visible
-    });
-
     return (
-        <section
-            ref={ref}
-            className={`flex flex-col mb-28 md:mb-40 xl:mb-56 lg:w-9/12 w-full ${moduleClassName} transition-all duration-700 ease-out ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
+        <AnimatedWrapper
+            as="section"
+            className={`flex flex-col mb-28 md:mb-40 xl:mb-56 lg:w-9/12 w-full ${moduleClassName}`}
         >
             {sectionSubtitle && (
                 <h3 className={`font-alegreya text-2xl font-bold mt-2 ${textColor}`}>{sectionSubtitle}</h3>
             )}
             {sectionTitle && (
-                <h1 className={`font-alegreya text-4xl md:text-5xl font-bold mt-2 ${textColor}`}>
+                <h2 className={`font-alegreya text-4xl md:text-5xl font-bold mt-2 ${textColor}`}>
                     {sectionTitle}
-                </h1>
+                </h2>
             )}
             <div className="flex-none overflow-hidden mt-8">
                 <div className={`flex-none overflow-hidden ${textColor}`}>
@@ -62,7 +52,7 @@ const VisualTextBlock: React.FC<TextBlockProps> = ({
                 </div>
             </div>
             {sectionDes && <p className={`text-lg mt-6 whitespace-pre-line`}>{sectionDes}</p>}
-        </section>
+        </AnimatedWrapper>
     );
 
 

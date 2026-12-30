@@ -7,13 +7,13 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 const inter = Inter({
  subsets: ['latin'],
  display: 'swap',
- variable: '--font-inter',
+ variable: '--next-font-inter',
 });
 
 const alegreya = Alegreya({
  subsets: ['latin'],
  display: 'swap',
- variable: '--font-alegreya',
+ variable: '--next-font-alegreya',
 });
 
 export default function RootLayout({
@@ -23,11 +23,6 @@ export default function RootLayout({
 }>) {
  return (
    <html lang="en" className={`${inter.variable} ${alegreya.variable}`} suppressHydrationWarning>
-     <head>
-       <link rel="icon" href="/favicon.ico" sizes="any" />
-       <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
-       <link rel="apple-touch-icon" href="/apple-icon.png" type="image/png" sizes="180x180" />
-     </head>
      <body>
        <AppShell>{children}</AppShell>
        <SpeedInsights />

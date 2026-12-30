@@ -1,8 +1,6 @@
-'use client'
-
 import React from "react";
 import Image from "next/image";
-import { useInView } from 'react-intersection-observer'; // Import the hook
+import AnimatedWrapper from './animated-wrapper';
 
 type ExternalLinkProps = {
     title: string;
@@ -17,14 +15,8 @@ const ExternalLink: React.FC<ExternalLinkProps> = ({
     favicon,
     alt,
 }) => {
-    // Set up the hook to monitor when the component comes into view
-    const { ref, inView } = useInView({
-        triggerOnce: true, // The animation will only play once
-        threshold: 0.1, // Trigger when 10% of the component is visible
-    });
-
     return (
-        <div ref={ref} className={`transition-all duration-700 ease-out ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <AnimatedWrapper>
             <a href={url} target="_blank" rel="noopener noreferrer" className="flex flex-row items-center w-full gap-4 p-4 md:p-8 rounded-2xl bg-white dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 duration-300 ease-in-out hover:scale-105">
                 <div className="flex-none overflow-hidden rounded-md border border-neutral-100 dark:border-neutral-700">
                     <Image
@@ -46,7 +38,7 @@ const ExternalLink: React.FC<ExternalLinkProps> = ({
                     </svg>
                 </div>
             </a>
-        </div>
+        </AnimatedWrapper>
     );
 };
 

@@ -9,23 +9,23 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center md:max-w-screen-2xl mx-auto">
-      <article aria-label="Introduction" className="p-8 md:px-64 md:py-32 w-full">
-        <h1 className="font-alegreya text-4xl md:text-5xl font-bold mt-8 md:mt-0 mb-8 md:mb-16 text-neutral-950 dark:text-white w-full md:w-9/12">
+      <article aria-label="Introduction" className="p-8 md:px-16 lg:px-32 xl:px-64 md:py-20 xl:py-32 w-full">
+        <h1 className="font-alegreya text-4xl md:text-5xl font-bold mt-8 md:mt-0 mb-8 md:mb-10 xl:mb-16 text-neutral-950 dark:text-white w-full lg:w-9/12">
           <span role="img" aria-label="Waving Hand" className="mr-4">👋🏽</span>
           {`Hey, I am Gü`}
         </h1>
-        <p className="mb-6 text-2xl font-regular md:w-9/12">
-           <span className="font-semibold text-neutral-950 dark:text-white">Senior Product Designer</span> at <a href="https://www.workstream.us/" className="underline hover:no-underline">Workstream AI</a> (ex-<span aria-label="Microsoft">Microsoft</span>)
+        <p className="mb-6 text-2xl font-regular lg:w-9/12">
+           <span className="font-semibold text-neutral-950 dark:text-white">Senior Product Designer</span> at <a href="https://www.workstream.us/" className="underline hover:no-underline">Workstream AI</a> <span className="md:max-xl:whitespace-nowrap">(ex-<span aria-label="Microsoft">Microsoft</span>)</span>
         </p>
-        <p className="mb-6 text-2xl font-regular md:w-9/12">
+        <p className="mb-6 text-2xl font-regular lg:w-9/12">
           I design product experiences where <span className="font-semibold text-neutral-950 dark:text-white">people</span>, <span className="font-semibold text-neutral-950 dark:text-white">systems</span>, and <span className="font-semibold text-neutral-950 dark:text-white">AI</span> come together
         </p>
-        <p className="mb-6 text-2xl font-regular md:w-9/12">
+        <p className="mb-6 text-2xl font-regular lg:w-9/12">
           Based in Vancouver <span aria-label="Canada flag">🇨🇦</span> — usually somewhere between <span aria-label="skiing">🎿</span> <span aria-label="ultimate frisbee">🥏</span> <span aria-label="cycling">🚴🏽</span> <span aria-label="surfing">🏄🏼</span> <span aria-label="mountains">🗻</span>
         </p>
       </article>
 
-      <div aria-label="projects" className="grid grid-rows-3 grid-cols-2 md:grid-cols-6 gap-2 px-4 my-4 md:my-0 md:mb-8 w-full max-w-full">
+      <div aria-label="projects" className="grid grid-rows-3 grid-cols-2 md:grid-cols-3 md:grid-flow-row-dense lg:grid-cols-6 gap-2 px-4 my-4 md:my-0 md:mb-8 w-full max-w-full">
         <div aria-label="item-1" className="row-span-2 col-span-2 rounded-xl bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
           <ProjectTile
             link="/bing-video-evolution-waves"
@@ -141,8 +141,8 @@ export default function Home() {
         </div>
       </div>
 
-      <div aria-label="design mindset" className="px-8 pb-16 pt-32 md:px-64 md:pt-40 w-full">
-        <article className="w-full md:w-9/12">
+      <div aria-label="design mindset" className="px-8 pb-16 pt-32 md:px-16 lg:px-32 xl:px-64 md:pt-28 xl:pt-40 w-full">
+        <article className="w-full lg:w-9/12">
           <h2 className="font-alegreya mb-3 text-3xl font-bold mb-8 text-neutral-950 dark:text-white">Design makes things better</h2>
           <p className="text-xl">
             {`I believe in the transformational power of design and its attempt to make the world (a little) better. Regardless of its form, design is essentially a mindset of empathizing (with people or creature) and figuring out how things work.`}
@@ -165,7 +165,7 @@ export default function Home() {
         </div>
       </div>
 
-      <footer className="px-8 py-12 md:px-64 md:py-24 grid md:max-w-screen-2xl mx-auto w-full">
+      <footer className="px-8 py-12 md:px-16 lg:px-32 xl:px-64 md:py-16 xl:py-24 grid md:max-w-screen-2xl mx-auto w-full">
           <p>{'goooleon@gmail.com'} • <a href="https://www.linkedin.com/in/shengfeng-gu/" className="hover:underline">LinkedIn</a> </p>
           <p>Made 🖖🏽by <span className="text-black dark:text-white">©Gü</span> 2025-2026</p>
         </footer>

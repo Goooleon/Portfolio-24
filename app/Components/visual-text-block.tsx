@@ -29,7 +29,7 @@ const VisualTextBlock: React.FC<TextBlockProps> = ({
     return (
         <section
             ref={ref}
-            className={`flex flex-col mb-28 md:mb-56 md:w-9/12 w-full ${moduleClassName} transition-all duration-700 ease-out ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            className={`flex flex-col mb-28 md:mb-40 xl:mb-56 lg:w-9/12 w-full ${moduleClassName} transition-all duration-700 ease-out ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
         >
             {sectionSubtitle && (

@@ -24,7 +24,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOM9bP/DwAD5QHrVaM9SAAAAABJRU5ErkJggg==`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="video demo section">
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
                         <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
@@ -63,7 +63,7 @@ export default function Project() {
                         title={`Complex Coffee Brewing Process`}
                         description={`Brewing coffee requires navigating through several mandatory steps. Despite offering 4 to 5 customization options, users are obliged to complete 6 to 7 steps to brew their coffee with all desired customizations.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="video"
@@ -71,7 +71,7 @@ export default function Project() {
                         title={`Low Acceptance of Profile Feature`}
                         description={`The machine features a profile function designed to streamline coffee preparation to just 3 steps. However, because this function is isolated from the main customization process, it confuses users. As a result, they are reluctant to utilize the profile feature.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="video"
@@ -79,7 +79,7 @@ export default function Project() {
                         title={`Unexpected Maintenance Alerts`}
                         description={`Maintenance prompts, such as adding water, can occur unexpectedly, even after the machine has begun grinding the beans. This disrupts the user experience and contradicts their expectations for coffee preparation.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
 
@@ -112,9 +112,10 @@ export default function Project() {
                         sectionTitle={`The Path towards A Converged Concept`}
                         sectionDes={`With our design objective as a guide, we investigated three design paths to address these challenges and discover elements that enhance the overall product experience.`}
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/uxad-saeco-redesign/explore-1.png"
                                 imgAlt="an illustration demonstrating concept 1"
                                 title={`Concept 1 - Mobile Profiles`}
@@ -123,6 +124,7 @@ export default function Project() {
                         </div>
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/uxad-saeco-redesign/explore-2.png"
                                 imgAlt="an illustration demonstrating concept 2"
                                 title={`Concept 2 - Full touch screen`}
@@ -131,6 +133,7 @@ export default function Project() {
                         </div>
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/uxad-saeco-redesign/explore-3.png"
                                 imgAlt="an illustration demonstrating concept 3"
                                 title={`Concept 3 - Turning Knob`}
@@ -141,7 +144,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="opposite-theme flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="opposite-theme flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="design concept section">
                     <TextBlock
                         sectionSubtitle={`The final concept`}
@@ -207,7 +210,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 max-w-screen-2xl bg-neutral-100 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl bg-neutral-100 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="user testing section">
                     <TextBlock
                         sectionSubtitle={`Concept evaluation`}

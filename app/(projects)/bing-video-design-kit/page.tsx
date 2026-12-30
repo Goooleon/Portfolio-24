@@ -25,7 +25,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOcfO3HfwAHxwNiegBRawAAAABJRU5ErkJggg==`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="background section">
                     <TextBlock
                         sectionSubtitle={`Background`}
@@ -102,7 +102,7 @@ export default function Project() {
                         title={`Locked Thumbnail Ratios`}
                         description={`To preserve the original aspect ratio of video thumbnails, critical for user decision-making, the kit uses the "Ratios" Figma plugin, ensuring responsiveness across different viewport widths.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="image"
@@ -110,13 +110,13 @@ export default function Project() {
                         title={`Standardized Grouping`}
                         description={`To enhance the usability of the design kit, we've standardized the grouping of design elements based on two principles: 1) prioritizing Auto Layout and 2) applying semantic naming to all layers.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <ResponsiveImage
                         imgSrc="/bing-video-design-kit/pages-kit.png"
                         alt="an overview of the design kit"
                         imgSize="71.6"
-                        containerClassName="mt-8 md:mt-32"
+                        containerClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
             </div>

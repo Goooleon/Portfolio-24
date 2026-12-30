@@ -26,7 +26,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mPcfnrZfwAHkgMpU5FQdQAAAABJRU5ErkJggg==`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-50 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-100 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-50 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-100 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="video demo section">
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
                         <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
@@ -178,9 +178,10 @@ export default function Project() {
                         sectionDes={`After multiple exploration rounds and speed dating sessions with target users, the explorations were narrowed to three distinct designs as below.`}
                         moduleClassName="mb-12 mt-8 md:mt-16"
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/grad-thesis-myt-search/explore-screener.png"
                                 imgAlt="an illustration demonstrating the idea of pre-screener"
                                 title={`Pre-screener`}
@@ -189,6 +190,7 @@ export default function Project() {
                         </div>
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/grad-thesis-myt-search/explore-reminder.png"
                                 imgAlt="an illustration demonstrating the idea of reminder"
                                 title={`Reminder`}
@@ -197,6 +199,7 @@ export default function Project() {
                         </div>
                         <div className="flex-1">
                             <RichCard
+                                sideImageOnTablet
                                 imgSrc="/grad-thesis-myt-search/explore-hearty.png"
                                 imgAlt="an illustration demonstrating the idea of hearty"
                                 title={`Hearty`}
@@ -207,7 +210,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-gradient-to-b from-sky-200 dark:from-sky-950 to-transparent">
                 </div>
                 <div aria-label="design showcase section">
@@ -236,7 +239,7 @@ export default function Project() {
                         title={`Get similar recommendations`}
                         description={`The 'Interested' bucket displays potentially high-relevance results for different queries. As more items are added to this bucket, increasingly better and more similar studies are recommended, expanding the search scope for users.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="image"
@@ -244,12 +247,12 @@ export default function Project() {
                         title={`Hide irrelevant one with tags`}
                         description={`The 'Not Interested' bucket holds results that don't directly meet users' informational needs. Users can add tags to specify reasons and opt to hide these results from their search outcomes.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
             </div>
 
-            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div className="absolute top-0 left-0 w-full h-[800px] pointer-events-none bg-gradient-to-b from-emerald-200 dark:from-emerald-950 to-transparent">
                 </div>
 
@@ -368,7 +371,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 max-w-screen-2xl bg-neutral-50 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl bg-neutral-50 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="reflection and envision section">
                     <TextBlock
                         sectionTitle={`Retrospect`}

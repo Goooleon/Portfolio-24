@@ -25,8 +25,8 @@ const ProjectCaption: React.FC<ProjectCaptionProps> = ({
     return (
         <article className="flex flex-col h-full max-w-screen-2xl">
             <header>
-                <div className="w-full p-8 md:px-64 md:pb-28">
-                    <div className="w-full md:w-9/12">
+                <div className="w-full p-8 md:px-16 lg:px-32 xl:px-64 md:pb-16 xl:pb-28">
+                    <div className="w-full lg:w-9/12">
                         <h1 className="font-alegreya text-3xl md:text-4xl font-bold w-full text-neutral-950 dark:text-white">{projectTitle}</h1>
                         <p className="mt-4 opacity-70">{projectDate}</p>
                         <p className="text-lg mt-8 md:mt-12">{projectDes}</p>
@@ -47,7 +47,7 @@ const ProjectCaption: React.FC<ProjectCaptionProps> = ({
                     />
                 </div>
             </header>
-            <ul className="gap-8 justify-between w-full p-4 py-8 md:px-64 md:py-20 md:flex md:gap-16" >
+            <ul className="gap-8 justify-between w-full p-4 py-8 md:px-16 lg:px-32 xl:px-64 md:py-12 xl:py-20 md:flex md:gap-4 xl:gap-16" >
                 <li className="p-4">
                     <h3 className="font-bold text-lg text-neutral-950 dark:text-white">Role</h3>
                     <p className="mt-1 md:mt-2 text-lg">{role}</p>

@@ -25,7 +25,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mMU/w8AATMBGApifZoAAAAASUVORK5CYII=`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="background section">
                     <TextBlock
                         sectionSubtitle="Background"
@@ -54,7 +54,7 @@ export default function Project() {
                         sectionTitle="The Menu that Obstacles and Dissatisfies"
                         sectionDes="After reviewing and analyzing feedback from both internal and external sources, we identified three main categories of user complaints."
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 tag="Problem 01"
@@ -116,7 +116,7 @@ export default function Project() {
                         sectionDes="By synthesizing the research findings, we discovered that user goals fall into three categories, closely mirroring the stages of a traditional lecture process."
                         moduleClassName="mb-12 mt-8 md:mt-16"
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 tag="Primary user goal"
@@ -207,7 +207,7 @@ export default function Project() {
                         title="Made for simplicity"
                         description="The Ripple menu for ClassIn X is made for simplicity and focus. The new design aims to assist users to complete key tasks with no distractions."
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="video"
@@ -215,7 +215,7 @@ export default function Project() {
                         title="Refreshed look for clarity"
                         description="The UI has been updated to better highlight the information hierarchy and enhance the discoverability of features."
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="video"
@@ -223,7 +223,7 @@ export default function Project() {
                         title="Enhanced affordance & interactions"
                         description="The menu dynamically expands and contracts around a central circle, contextually displaying and hiding actions as needed."
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
 
@@ -233,7 +233,7 @@ export default function Project() {
                         sectionTitle="Redesign Drives Positive Impact"
                         sectionDes="The result of the menu refresh was remarkable in monitored feedback channels and usability testing with users."
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 title="~20% ↓"

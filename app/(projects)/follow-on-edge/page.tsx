@@ -25,7 +25,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNctOrcfwAHKwMb553f6wAAAABJRU5ErkJggg==`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="introduction section">
                     <TextBlock
                         sectionSubtitle="Background"
@@ -75,7 +75,7 @@ export default function Project() {
                         title={`Follow Entry`}
                         description={`When Edge identifies creators from URLs (with user privacy consent as a prerequisite), a button appears in the address bar. This feature entry includes two main elements: the creator's avatar with an add icon and a call-to-action text.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="image"
@@ -84,7 +84,7 @@ export default function Project() {
                         title={`Follow Confirmation`}
                         description={`Clicking the follow entry button activates the ‘Following’ side pane, which opens to the creator's profile page, signalling that the creator has been successfully followed. For first-time users, this page also serves as an introduction to the follow feature.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="image"
@@ -93,13 +93,13 @@ export default function Project() {
                         title={`Re-engage Notification`}
                         description={`Edge sends daily notifications to re-engage users with new content. This aggressive design approach is intentional, but users are provided with control options to manage these notifications.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <ResponsiveImage
                         imgSrc="/follow-on-edge/design-pages.png"
                         alt={`an image showing key screens of Edge Follow`}
                         imgSize="57.1"
-                        containerClassName="mt-8 md:mt-32"
+                        containerClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
 

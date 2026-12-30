@@ -31,6 +31,12 @@ const FeatureList: React.FC<FeatureListProps> = ({
     threshold: 0.5, // Trigger when 50% of the component is visible
   });
 
+  // Start downloading the video shortly before it scrolls into view
+  const { ref: nearRef, inView: isNear } = useInView({
+    triggerOnce: true,
+    rootMargin: '800px 0px',
+  });
+
   useEffect(() => {
     // Play video if it's in view and the media type is video
     if (inView && mediaType === 'video' && mediaRef.current) {
@@ -46,6 +52,7 @@ const FeatureList: React.FC<FeatureListProps> = ({
   return (
     <article ref={ref} className={`${animationClass} flex flex-col gap-2 md:gap-8 w-full md:items-start ${layoutClass} ${moduleClassName}`}>
       <div
+        ref={nearRef}
         className="w-full h-80 md:w-1/2 relative rounded-2xl overflow-hidden">
         {mediaType === 'image' ? (
             <Image
@@ -62,6 +69,7 @@ const FeatureList: React.FC<FeatureListProps> = ({
           <video
             ref={mediaRef}
             src={src}
+            preload={isNear ? 'auto' : 'none'}
             muted
             loop
             playsInline

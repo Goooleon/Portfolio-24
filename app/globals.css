@@ -44,3 +44,51 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Splash screen: each part of the logo makes one turn, the outer parts more slowly (1.417s loop). */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: splash-out 250ms ease-out 1s forwards;
+}
+
+.splash-part {
+  transform-origin: 60px 60px;
+  animation: 1.417s linear infinite;
+}
+
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.splash-part-1 { animation-name: splash-turn-1; }
+@keyframes splash-turn-1 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.34, 1.55, 0.65, 1); }
+  14.12%, 100% { transform: rotate(360deg); }
+}
+
+.splash-part-2 { animation-name: splash-turn-2; }
+@keyframes splash-turn-2 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.34, 1.55, 0.65, 1); }
+  28.24%, 100% { transform: rotate(360deg); }
+}
+
+.splash-part-3 { animation-name: splash-turn-3; }
+@keyframes splash-turn-3 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.34, 1.55, 0.65, 1); }
+  42.35%, 100% { transform: rotate(360deg); }
+}
+
+.splash-part-4 { animation-name: splash-turn-4; }
+@keyframes splash-turn-4 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.34, 1.55, 0.65, 1); }
+  56.47%, 100% { transform: rotate(360deg); }
+}
+
+.splash-part-5 { animation-name: splash-turn-5; }
+@keyframes splash-turn-5 {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.34, 1.55, 0.65, 1); }
+  70.59%, 100% { transform: rotate(360deg); }
+}

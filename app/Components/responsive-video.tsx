@@ -7,12 +7,14 @@ type ResponsiveVideoProps = {
   mediaType: 'image' | 'video';
   src: string;
   moduleClassName?: string;
+  aspectRatio?: string; // Reserves space until the video has loaded
 };
 
 const ResponsiveVideo: React.FC<ResponsiveVideoProps> = ({
   mediaType,
   src,
   moduleClassName,
+  aspectRatio = '16 / 9',
 }) => {
   const mediaRef = useRef<HTMLVideoElement | null>(null);
 
@@ -20,6 +22,12 @@ const ResponsiveVideo: React.FC<ResponsiveVideoProps> = ({
   const { ref, inView } = useInView({
     triggerOnce: true, // Only trigger the animation once
     threshold: 0.5, // Trigger when 50% of the component is visible
+  });
+
+  // Start downloading the video shortly before it scrolls into view
+  const { ref: nearRef, inView: isNear } = useInView({
+    triggerOnce: true,
+    rootMargin: '800px 0px',
   });
 
   useEffect(() => {
@@ -35,15 +43,17 @@ const ResponsiveVideo: React.FC<ResponsiveVideoProps> = ({
   return (
     <div ref={ref} className={`${animationClass} flex w-full md:items-start ${moduleClassName}`}>
       <div
+        ref={nearRef}
         className="w-full h-full relative rounded-lg md:rounded-2xl overflow-hidden">
           <video
             ref={mediaRef}
             src={src}
+            preload={isNear ? 'auto' : 'none'}
             muted
             loop
             playsInline
             autoPlay={inView}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{ width: '100%', height: '100%', aspectRatio, objectFit: 'cover' }}
           />
       </div>
     </div>

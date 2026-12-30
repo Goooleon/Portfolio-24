@@ -62,8 +62,8 @@ export default function Home() {
         <div aria-label="item-4" className="row-span-1 col-span-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
           <ProjectTile
             link="/"
-            imgSrc="/animation-cover.webp"
-            isAnimated
+            imgSrc="/animation-cover-still.webp"
+            animationSrc="/animation-cover.webp"
             imgSize="100"
             alt="an animation"
             isLinkActive={false} // Set this to false to disable the link

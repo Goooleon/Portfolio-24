@@ -54,6 +54,10 @@ body {
   animation: splash-out 250ms ease-out 1s forwards;
 }
 
+[data-splash-seen] .splash-overlay {
+  display: none;
+}
+
 .splash-part {
   transform-origin: 60px 60px;
   animation: 1.417s linear infinite;

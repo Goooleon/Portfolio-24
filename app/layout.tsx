@@ -22,7 +22,7 @@ export default function RootLayout({
  children: React.ReactNode;
 }>) {
  return (
-   <html lang="en" className={`${inter.variable} ${alegreya.variable}`}>
+   <html lang="en" className={`${inter.variable} ${alegreya.variable}`} suppressHydrationWarning>
      <head>
        <link rel="icon" href="/favicon.ico" sizes="any" />
        <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />

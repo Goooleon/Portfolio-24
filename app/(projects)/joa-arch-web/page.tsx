@@ -24,7 +24,7 @@ export default function Project() {
                 highlights={`Reorganized data and launched in one month`}
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNcMGvWfwAGiwLV48awUQAAAABJRU5ErkJggg==`}
             />
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="external link">
                     <ExternalLink
                         title="JOA - Architecture"
@@ -40,7 +40,7 @@ export default function Project() {
                         sectionTitle={`An Overall Upgrade`}
                         sectionDes={`The original JOA website, created in 2017 using WordPress, no longer meets the firm's needs due to its expanding business and diverse project portfolio. Recognizing the need for a modernized platform, JOA aims to enhance its online presence with a redesigned website that optimizes visitor experience and engagement.`}
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 tag={`Requirement 01`}

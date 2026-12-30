@@ -18,7 +18,7 @@ export default function ProjectDetailLayout({
   return (
     <div className="md:max-w-screen-2xl mx-auto">
       <header>
-        <div className="z-10 flex font-mono justify-between p-8 md:px-64 md:py-24">
+        <div className="z-10 flex font-mono justify-between p-8 md:px-16 lg:px-32 xl:px-64 md:py-16 xl:py-24">
           <div>
             <Link href="/">
               <Image
@@ -42,7 +42,7 @@ export default function ProjectDetailLayout({
         </div>
       </header>
       {children}
-      <footer className="px-8 py-12 md:px-64 md:py-24 grid md:max-w-screen-2xl mx-auto w-full">
+      <footer className="px-8 py-12 md:px-16 lg:px-32 xl:px-64 md:py-16 xl:py-24 grid md:max-w-screen-2xl mx-auto w-full">
         <p>{'goooleon@gmail.com'} • <a href="https://www.linkedin.com/in/shengfeng-gu/" className="hover:underline">LinkedIn</a> </p>
         <p>Made 🖖🏽by <span className="text-black dark:text-white">©Gü</span> 2025-2026</p>
       </footer>

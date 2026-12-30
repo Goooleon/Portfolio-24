@@ -26,7 +26,7 @@ export default function Project() {
 
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-100 dark:bg-neutral-950 rounded-2xl border-t border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="video demo section">
                     <div className="pt-[56.25%] relative w-full h-full rounded-lg md:rounded-2xl drop-shadow-2xl bg-neutral-100 dark:bg-neutral-900">
                         <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">{`Your access to Vimeo is restricted :(`}</h1>
@@ -65,7 +65,7 @@ export default function Project() {
                         sectionTitle={`Diversified Needs from PowerPoint Users`}
                         sectionDes={`After analyzing hundreds of real-world animated slides created by PowerPoint users of various skill levels and for diverse purposes, we identified three main user objectives reflecting different skills, goals, and expectations.`}
                     />
-                    <div className="flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="flex flex-col gap-4 w-full lg:flex-row lg:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 tag={`Objective 01 - Basic`}
@@ -120,7 +120,7 @@ export default function Project() {
                         title={`Contextual Menu`}
                         description={`The contextual animation menu enables users to swiftly customize pre-set animations for immediate adjustments.`}
                         swap={true}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                     <FeatureList
                         mediaType="image"
@@ -128,7 +128,7 @@ export default function Project() {
                         title={`Side Pane`}
                         description={`The side pane offers advanced animation options for crafting more complex animations, including the construction of animation structures, group editing, and beyond.`}
                         swap={false}
-                        moduleClassName="mt-8 md:mt-32"
+                        moduleClassName="mt-8 md:mt-16 xl:mt-32"
                     />
                 </div>
 

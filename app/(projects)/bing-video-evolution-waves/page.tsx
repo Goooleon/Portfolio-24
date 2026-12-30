@@ -26,7 +26,7 @@ export default function Project() {
                 placeholderColor={`data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mOcfO3HfwAHxwNiegBRawAAAABJRU5ErkJggg==`}
             />
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 bg-neutral-50 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 bg-neutral-50 dark:bg-neutral-950 rounded-t-2xl border-t border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="background section">
                     <TextBlock
                         sectionSubtitle={`Background`}
@@ -79,7 +79,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-blue-200 dark:from-blue-950 to-transparent">
                 </div>
 
@@ -122,7 +122,7 @@ export default function Project() {
                         imgSize="56.3"
                     />
 
-                    <div className="mt-8 md:mt-16 mb-28 md:mb-56 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="mt-8 md:mt-16 mb-28 md:mb-40 xl:mb-56 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 title="DAU +2.5%"
@@ -182,7 +182,7 @@ export default function Project() {
             </div>
 
 
-            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-violet-200 dark:from-violet-950 to-transparent">
                 </div>
 
@@ -214,7 +214,7 @@ export default function Project() {
                         imgSize="56.3"
                     />
 
-                    <div className="mb-28 md:mb-56 mt-8 md:mt-16 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="mb-28 md:mb-40 xl:mb-56 mt-8 md:mt-16 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 title="CCR +0.56%"
@@ -252,7 +252,7 @@ export default function Project() {
             </div>
 
 
-            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-56 max-w-screen-2xl px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="relative bg-neutral-50 dark:bg-neutral-950 flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div className="absolute top-0 left-0 w-full h-[500px] pointer-events-none bg-gradient-to-b from-lime-200 dark:from-lime-950 to-transparent">
                 </div>
 
@@ -306,7 +306,7 @@ export default function Project() {
                         imgSize="56.3"
                     />
 
-                    <div className="mb-28 md:mb-56 mt-8 md:mt-16 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
+                    <div className="mb-28 md:mb-40 xl:mb-56 mt-8 md:mt-16 flex flex-col gap-4 w-full md:flex-row md:items-stretch">
                         <div className="flex-1">
                             <RichCard
                                 title="WPSBS +2.06"
@@ -343,7 +343,7 @@ export default function Project() {
                 </div>
             </div>
 
-            <div aria-label="content" className="flex flex-col gap-28 md:gap-56 max-w-screen-2xl bg-neutral-50 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-40 md:px-56 md:mx-8">
+            <div aria-label="content" className="flex flex-col gap-28 md:gap-40 xl:gap-56 max-w-screen-2xl bg-neutral-50 dark:bg-neutral-950 rounded-b-2xl border-b border-neutral-200 dark:border-neutral-900 px-8 py-12 md:py-24 xl:py-40 md:px-12 lg:px-24 xl:px-56 md:mx-4 lg:mx-8">
                 <div aria-label="generalized design guideline section">
                     <TextBlock
                         sectionTitle={`Ending Thoughts`}
